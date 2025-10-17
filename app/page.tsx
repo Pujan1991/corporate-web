@@ -1,103 +1,230 @@
-import Image from "next/image";
+import Link from "next/link"
+import Image from "next/image"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { SectionHeading } from "@/components/shared/section-heading"
+import { artworks } from "@/lib/data/artworks"
+import { testimonials } from "@/lib/data/testimonials"
+import { ArrowRight, Palette, ShoppingBag, Truck, Gift } from "lucide-react"
+import { TestimonialsCarousel } from "@/components/home/testimonials-carousel"
 
-export default function Home() {
+export default function HomePage() {
+  const featuredArtworks = artworks.filter((artwork) => artwork.featured).slice(0, 3)
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="flex flex-col">
+      {/* Hero Section */}
+      <section className="relative min-h-[90vh] flex items-center justify-center px-6 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/placeholder.svg?height=1080&width=1920"
+            alt="Art Gallery Hero"
+            fill
+            className="object-cover"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-background" />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        <div className="relative z-10 max-w-4xl mx-auto text-center text-white pt-20">
+          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold mb-6 text-balance animate-fade-in-up">
+            Quality and Best Arts
+          </h1>
+          <p className="text-xl md:text-2xl mb-8 text-white/90 text-pretty animate-fade-in-up animation-delay-200">
+            Art is not a thing, it is a way.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up animation-delay-400">
+            <Button asChild size="lg" className="text-base">
+              <Link href="/shop">
+                Shop Now <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="text-base bg-white/10 backdrop-blur-sm border-white/20 text-white hover:bg-white/20"
+            >
+              <Link href="/gallery">Explore Gallery</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* About Preview Section */}
+      <section className="py-20 px-6 bg-secondary">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <SectionHeading title="About G Art Gallery" subtitle="Where creativity meets tradition" />
+              <p className="mt-6 text-muted-foreground leading-relaxed">
+                G Art Gallery is Nepal's premier destination for exceptional art. We showcase talented local artists,
+                offer professional art classes, and provide custom commission services. Our mission is to make art
+                accessible while celebrating the rich cultural heritage of Nepal.
+              </p>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                Whether you're an art collector, aspiring artist, or simply appreciate beauty, we invite you to explore
+                our curated collection and join our creative community.
+              </p>
+              <Button asChild className="mt-6">
+                <Link href="/about">
+                  Read More <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+            <div className="relative h-[400px] rounded-lg overflow-hidden">
+              <Image
+                src="/placeholder.svg?height=600&width=800"
+                alt="About G Art Gallery"
+                fill
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Art Classes Promotion */}
+      <section className="py-20 px-6 bg-primary text-primary-foreground">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="font-serif text-4xl md:text-5xl font-bold mb-4">Enroll in Art Classes</h2>
+          <p className="text-xl mb-8 text-primary-foreground/90 max-w-2xl mx-auto">
+            G Art Gallery provides the best art classes! Everyone is creative, including YOU!
+          </p>
+          <Button asChild size="lg" variant="secondary">
+            <Link href="/classes">
+              Explore Classes <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
+      {/* Featured Artworks */}
+      <section className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <SectionHeading
+              title="Want to decorate your room with awesome Arts"
+              subtitle="Art is a line around your thoughts"
+              centered
+            />
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {featuredArtworks.map((artwork) => (
+              <Card key={artwork.id} className="group overflow-hidden hover:shadow-lg transition-shadow">
+                <Link href={`/artwork/${artwork.slug}`}>
+                  <div className="relative h-[300px] overflow-hidden">
+                    <Image
+                      src={artwork.images[0] || "/placeholder.svg"}
+                      alt={artwork.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <CardContent className="p-6">
+                    <h3 className="font-serif text-xl font-bold mb-2">{artwork.title}</h3>
+                    <p className="text-sm text-muted-foreground mb-3">by {artwork.artist}</p>
+                    {artwork.price && (
+                      <p className="text-lg font-semibold text-primary">
+                        ${artwork.price} {artwork.currency}
+                      </p>
+                    )}
+                  </CardContent>
+                </Link>
+              </Card>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Button asChild size="lg">
+              <Link href="/shop">
+                Shop More <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 px-6 bg-secondary">
+        <div className="max-w-5xl mx-auto">
+          <SectionHeading title="What Our Clients Say" subtitle="Trusted by art lovers worldwide" centered />
+          <div className="mt-12">
+            <TestimonialsCarousel testimonials={testimonials} />
+          </div>
+        </div>
+      </section>
+
+      {/* Services Grid */}
+      <section className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <SectionHeading title="Our Services" subtitle="Everything you need for your art journey" centered />
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
+            <Card className="text-center p-8 hover:shadow-lg transition-shadow">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+                <Palette className="h-8 w-8 text-primary" />
+              </div>
+              <h3 className="font-semibold text-lg mb-2">Art Courses</h3>
+              <p className="text-sm text-muted-foreground">
+                Professional classes for all skill levels taught by experienced artists
+              </p>
+            </Card>
+
+            <Card className="text-center p-8 hover:shadow-lg transition-shadow">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+                <ShoppingBag className="h-8 w-8 text-primary" />
+              </div>
+              <h3 className="font-semibold text-lg mb-2">Online Order</h3>
+              <p className="text-sm text-muted-foreground">
+                Browse and purchase authentic artworks from the comfort of your home
+              </p>
+            </Card>
+
+            <Card className="text-center p-8 hover:shadow-lg transition-shadow">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+                <Truck className="h-8 w-8 text-primary" />
+              </div>
+              <h3 className="font-semibold text-lg mb-2">Free Delivery</h3>
+              <p className="text-sm text-muted-foreground">
+                Complimentary shipping on all orders within Kathmandu Valley
+              </p>
+            </Card>
+
+            <Card className="text-center p-8 hover:shadow-lg transition-shadow">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+                <Gift className="h-8 w-8 text-primary" />
+              </div>
+              <h3 className="font-semibold text-lg mb-2">Art as a Gift</h3>
+              <p className="text-sm text-muted-foreground">
+                Perfect gift wrapping and personalized messages for special occasions
+              </p>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Hire Artists CTA */}
+      <section className="relative py-32 px-6 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image src="/placeholder.svg?height=800&width=1920" alt="Hire Artists" fill className="object-cover" />
+          <div className="absolute inset-0 bg-black/60" />
+        </div>
+
+        <div className="relative z-10 max-w-3xl mx-auto text-center text-white">
+          <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6">Hire Our Artists</h2>
+          <p className="text-lg mb-8 text-white/90 leading-relaxed">
+            Transform your space with custom murals, ceiling art, and bespoke artwork. Our talented artists bring your
+            vision to life with exceptional craftsmanship and creativity.
+          </p>
+          <Button asChild size="lg" variant="secondary">
+            <Link href="/commission">
+              Hire Now <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+          </Button>
+        </div>
+      </section>
     </div>
-  );
+  )
 }
